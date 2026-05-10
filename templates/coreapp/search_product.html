@@ -1,0 +1,116 @@
+{% extends 'partials/base.html' %}
+{% load static %}
+
+
+{% block SearchProduct %}
+<div class="section">
+    <!-- container -->
+    <div class="container">
+          <!-- store products -->
+          <div class="row">
+            <!-- product -->
+
+            {% if categories_with_products %}
+            {% for product in categories_with_products %}
+              <div class="col-md-4 col-xs-6">
+                <div class="product">
+                  <div class="product-img">
+                    <img src="{{ product.prod_image.url }}" alt="" />
+                    <div class="product-label">
+                      <span class="sale">-30%</span>
+                      <span class="new">NEW</span>
+                    </div>
+                  </div>
+                  <div class="product-body">
+                    <p class="product-category">{{ product.category.name }}</p>
+                    <h3 class="product-name"><a href="{% url 'coreapp:product-detials' product.pid %}">{{ product.title }}</a></h3>
+                      {% if product.productcolor_set.all %}
+                        <p class="product-color-" style="color: {{product.productcolor_set.all.0.color}}; background-color: black;" >Color: {{ product.productcolor_set.all.0.color }}</p>
+                      {% endif %}
+  
+                        <h4 class="product-price">PKR. <h3 class="product-price"
+                        id="product-price-val-{{product.id}}"> {{ product.price  }} </h3> <del
+                        class="product-old-price">{{ product.old_price  }}</del></h4>
+
+                    <div class="product-rating">
+                      {% if product.average_review > 0 %}
+                        {% for s in product.average_review|ljust:product.average_review %}
+                          <i class="fa fa-star"></i>
+                        {% endfor %}
+                      {% else %}
+                        <i class="fa fa-star-o"></i>
+                        <i class="fa fa-star-o"></i>
+                        <i class="fa fa-star-o"></i>
+                        <i class="fa fa-star-o"></i>
+                        <i class="fa fa-star-o"></i>
+                      {% endif %}
+                    </div>
+                    <div class="product-btns">
+                      <button class="add-to-wishlist"><i class="fa fa-heart-o"></i><span class="tooltipp">add to wishlist</span></button>
+                      <button class="add-to-compare"><i class="fa fa-exchange"></i><span class="tooltipp">add to compare</span></button>
+                      <button class="quick-view"><i class="fa fa-eye"></i><span class="tooltipp">quick view</span></button>
+                    </div>
+                  </div>
+                  <div class="add-to-cart">
+                      <input type="hidden" class="Product-pid-{{ product.id }}"
+                                          value="{{ product.pid }}">
+                      <input type="hidden" class="Product-color-{{ product.id }}" value="{{ product.productcolor_set.all.0.color }}">
+
+                      <input type="hidden" class="product-quantity-{{ product.id }}" value="1">
+                      <input type="hidden" class="Product-image-{{ product.id }}"
+                                          value="{{ product.prod_image.url }}">
+                      <input type="hidden" class="Product-id-{{ product.id }}"
+                                          value="{{ product.id }}">
+                      <input type="hidden" class="Product-title-{{ product.id }}"
+                                          value="{{ product.title }}">
+                      <button class="add-to-cart-btn" data-index="{{ product.id }}"><i
+                                              class="fa fa-shopping-cart"></i> add to cart</button>
+                    
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          {% else %}
+            <h3>No products</h3>
+          {% endif %}
+            <!-- /product -->
+          </div>
+          <!-- /store products -->
+
+          <!-- store bottom filter -->
+          <div class="store-filter clearfix">
+            <span class="store-qty">
+                Showing {{ categories_with_products.start_index }}-{{ categories_with_products.end_index }} of {{ categories_with_products.paginator.count }} products
+            </span>
+            <ul class="store-pagination">
+                {% if categories_with_products.has_previous %}
+                <li>
+                    <a href="?page=1"><i class="fa fa-angle-left"></i></a>
+                </li>
+                {% endif %}
+                
+                {% for page_num in categories_with_products.paginator.page_range %}
+                <li {% if categories_with_products.number == page_num %}class="active"{% endif %}>
+                    <a href="?page={{ page_num }}">{{ page_num }}</a>
+                </li>
+                {% endfor %}
+                
+                {% if categories_with_products.has_next %}
+                <li>
+                    <a href="?page={{ categories_with_products.paginator.num_pages }}"><i class="fa fa-angle-right"></i></a>
+                </li>
+                {% endif %}
+          </div>
+          <!-- /store bottom filter -->
+        </div>
+        <!-- /STORE -->
+      </div>
+      <!-- /row -->
+    </div>
+    <!-- /container -->
+  </div>
+    
+{% endblock SearchProduct %}
+
+
+    

@@ -1,0 +1,12 @@
+[project]
+name = "shop-admin"
+version = "1.0.0"
+authors = [
+    { name = "Zachary" },
+]
+description = "A private shop management system."
+readme = "README.md"
+requires-python = ">=3.8"
+
+[tool.setuptools]
+packages = ["e_commerce_store", "coreapp", "authusers"]
